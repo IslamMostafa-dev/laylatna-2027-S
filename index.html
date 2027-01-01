@@ -1,1 +1,46 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027</title><style>body{background:#160a1e;color:#f5d7e0;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}</style></head><body><div>✨</div><script>(async()=>{const n=11;let s='';for(let i=0;i<n;i++){const r=await fetch('part-'+String(i).padStart(2,'0')+'.txt');s+=await r.text();}document.open();document.write(s);document.close();})();</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160a1e">
+<title>سندس 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#160a1e;color:#f5d7e0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+#status{max-width:520px;text-align:center;line-height:1.8}
+.spinner{width:34px;height:34px;border:3px solid #ffffff30;border-top-color:#f5d7e0;border-radius:50%;margin:0 auto 18px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button{border:1px solid #d7a5c8;background:#6f3b70;color:white;border-radius:12px;padding:10px 22px;font:inherit;cursor:pointer;margin-top:12px}
+small{display:block;opacity:.7;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="status" role="status" aria-live="polite"><div class="spinner"></div><div>جاري تجهيز المفاجأة…</div></div>
+<script>
+(async function loadApp(){
+ const status=document.getElementById('status');
+ const count=11;
+ try{
+  status.innerHTML='<div class="spinner"></div><div>جاري تحميل المحتوى…</div>';
+  const files=Array.from({length:count},(_,i)=>'part-'+String(i).padStart(2,'0')+'.txt');
+  const pieces=await Promise.all(files.map(async file=>{
+   const response=await fetch(file+'?v=20270101',{cache:'no-store'});
+   if(!response.ok) throw new Error(file+' — HTTP '+response.status);
+   const text=await response.text();
+   if(!text) throw new Error(file+' — ملف فارغ');
+   return text;
+  }));
+  const html=pieces.join('');
+  if(!/^\\s*<!doctype html/i.test(html)||!/<\\/html>\\s*$/i.test(html))
+   throw new Error('المحتوى الذي تم تحميله غير مكتمل');
+  document.open();
+  document.write(html);
+  document.close();
+ }catch(error){
+  console.error('Laylatna loader error:',error);
+  status.innerHTML='<div style="font-size:42px">🌙</div><h2>حصلت مشكلة أثناء فتح الصفحة</h2><p>تعذّر تحميل بعض ملفات الموقع. تأكد من اتصال الإنترنت ثم أعد المحاولة.</p><small>'+String(error.message||error).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</small><button type="button" onclick="location.reload()">إعادة المحاولة</button>';
+ }
+})();
+</script>
+</body>
+</html>
