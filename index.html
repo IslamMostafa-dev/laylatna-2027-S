@@ -31,7 +31,7 @@ small{display:block;opacity:.7;margin-top:8px}
    return text;
   }));
   const html=pieces.join('');
-  if(!/^\\s*<!doctype html/i.test(html)||!/<\\/html>\\s*$/i.test(html))
+  if(!html.trimStart().toLowerCase().startsWith('<!doctype html')||!html.trimEnd().toLowerCase().endsWith('</html>'))
    throw new Error('المحتوى الذي تم تحميله غير مكتمل');
   document.open();
   document.write(html);
