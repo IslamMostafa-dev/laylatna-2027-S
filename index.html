@@ -24,7 +24,7 @@ small{display:block;opacity:.7;margin-top:8px}
   status.innerHTML='<div class="spinner"></div><div>جاري تحميل المحتوى…</div>';
   const files=Array.from({length:count},(_,i)=>'part-'+String(i).padStart(2,'0')+'.txt');
   const pieces=await Promise.all(files.map(async file=>{
-   const response=await fetch(file+'?v=20270101',{cache:'no-store'});
+   const response=await fetch(file+'?v=20270101',{cache:'default'});
    if(!response.ok) throw new Error(file+' — HTTP '+response.status);
    const text=await response.text();
    if(!text) throw new Error(file+' — ملف فارغ');
